@@ -255,18 +255,22 @@ const ENVIO_URL = "https://script.google.com/macros/s/AKfycby9wbA9s6j_Jc-gi2vKbO
 */
 const TELAS = [
   { tipo: "drama", titulo: "Oi, Emily.", linhas: [
-      "Este site foi feito para o seu irmãozinho te conhecer melhor.",
-      "Responda tudo com calma. Tudo terá consequências."
+      "Falta pouco para você e o Allan se verem pela primeira vez. E já vai ser uma semana inteira.",
+      "Responda com calma. Ele vai preparar tudo a partir do que você contar aqui."
     ], botao: "Continuar" },
   { tipo: "drama", titulo: "Ele vai ler tudo.", linhas: [
-      "Cada resposta. Cada detalhe. Cada coisa que você quase não contou."
+      "Cada resposta. Cada detalhe. Tudo para te receber do jeito que você gosta."
     ], botao: "Eu aguento" },
   { tipo: "drama", aviso: true, titulo: "Só entra quem quer.", linhas: [
       "Tem perguntas íntimas aqui, então é só para maiores de 18 anos.",
       "Suas respostas vão para uma planilha do Allan. Você pode pular qualquer pergunta, e nada é enviado antes do botão final."
     ], botao: "Tenho 18 anos ou mais. Começar" },
 
+  { tipo: "uma", pergunta: "Como você quer ser recebida quando chegar?", opcoes: ["Com um abraço bem demorado", "Com um beijo, sem pensar muito", "Com calma, vou estar com vergonha", "Com comida, vou chegar com fome"] },
+  { tipo: "varias", pergunta: "O que você sente quando pensa nesse primeiro encontro?", opcoes: ["Frio na barriga", "Ansiedade boa", "Curiosidade", "Vergonha", "Muita vontade", "Um pouco de medo"], extra: "Mais alguma coisa?" },
+  { tipo: "uma", pergunta: "O que combina com a primeira noite?", opcoes: ["Sair para jantar", "Pedir comida e ficar em casa", "Um filme e muita conversa", "Deixar acontecer"] },
   { tipo: "texto", pergunta: "Vamos com calma. O que você mais gosta de comer?", dica: "Aquele prato que você nunca recusa." },
+  { tipo: "texto", pergunta: "Tem alguma alergia ou algo que você não come?", dica: "Para ele não errar logo no primeiro jantar." },
   { tipo: "uma", pergunta: "Você gosta de sair?", opcoes: ["Adoro, já estou pronta", "Prefiro ficar em casa", "Saio, mas quero voltar cedo"] },
   { tipo: "uma", pergunta: "Barzinho ou restaurante?", opcoes: ["Barzinho", "Restaurante", "Começa em um e termina no outro", "Delivery e sofá"] },
   { tipo: "uma", pergunta: "Na hora de transar, luz apagada ou acesa?", opcoes: ["Apagada", "Acesa, quero ver tudo", "Meia-luz", "Tanto faz, eu nem reparo"] },
@@ -278,10 +282,21 @@ const TELAS = [
   { tipo: "varias", pergunta: "Que tipo de música você gosta?", opcoes: ["Funk", "Sertanejo", "Pagode", "Rap e trap", "R&B", "Rock", "Pop", "MPB", "Eletrônica"], extra: "Outro estilo?" },
   { tipo: "texto", pergunta: "Qual é a sua música favorita?", dica: "Nome e artista. Ela pode tocar na hora certa." },
 
+  { tipo: "drama", titulo: "Agora, a semana.", linhas: [
+      "Sete dias, vocês dois e nenhuma pressa. Como você imagina?"
+    ], botao: "Vou contar" },
+
+  { tipo: "varias", pergunta: "O que não pode faltar nessa semana?", opcoes: ["Um jantar especial", "Passeio de dia", "Cozinhar juntos", "Noite de filme", "Sair para dançar", "Um dia inteiro na cama", "Tempo para não fazer nada"], extra: "Outra ideia?" },
+  { tipo: "texto", pergunta: "Tem algum lugar que você quer conhecer com ele?", dica: "Vale praia, mirante, padaria ou só uma volta de carro." },
+  { tipo: "uma", pergunta: "Como você acorda?", opcoes: ["De bom humor", "Só funciono depois do café", "Devagar e grudada", "Melhor não falar comigo"] },
+  { tipo: "uma", pergunta: "E na hora de dormir?", opcoes: ["Agarradinha a noite toda", "Carinho e depois cada um no seu lado", "Preciso do meu espaço", "Vamos descobrir"] },
+  { tipo: "texto", pergunta: "O que faz você se sentir em casa?", dica: "Um café, um travesseiro a mais, um tempinho só seu." },
+
   { tipo: "drama", titulo: "Até aqui foi fácil.", linhas: [
       "Agora ele quer saber o que você não conta no primeiro encontro."
     ], botao: "Pode perguntar" },
 
+  { tipo: "uma", pergunta: "Qual é o seu tempo para a intimidade?", opcoes: ["Quero sentir o clima primeiro", "Preciso criar confiança antes", "Se rolar química, já na primeira noite", "Só vou saber na hora"] },
   { tipo: "varias", pergunta: "Onde um beijo te desmonta?", opcoes: ["Na boca", "No pescoço", "Na nuca", "Nas costas", "Na barriga", "Nas coxas"], extra: "Outro lugar?" },
   { tipo: "uma", pergunta: "E transar no escuro total, só no toque?", opcoes: ["Adoro", "Me deixa curiosa", "Só com quem eu confio", "Não é para mim"] },
   { tipo: "uma", pergunta: "Qual é o seu ritmo?", opcoes: ["Devagar e com carinho", "Intenso desde o começo", "Começa lento e perde o controle", "Depende do dia"] },
@@ -290,9 +305,11 @@ const TELAS = [
   { tipo: "texto", pergunta: "O que te deixa com vontade na hora?", dica: "Um gesto, uma palavra, um cheiro." },
   { tipo: "texto", pergunta: "Qual vontade você ainda não realizou?", dica: "Pode falar. Você já chegou até aqui." },
   { tipo: "texto", pergunta: "E o que não rola de jeito nenhum?", dica: "Essa é a resposta mais importante de todas." },
+  { tipo: "texto", pergunta: "Quando a semana acabar, o que você quer levar dela?", dica: "Uma lembrança, uma sensação, uma vontade de voltar." },
 
   { tipo: "envio", titulo: "Chegou a hora.", linhas: [
-      "Ao enviar, suas respostas vão direto para o Allan. Se quiser mudar alguma coisa, é só voltar."
+      "Ao enviar, suas respostas vão direto para o Allan. Se quiser mudar alguma coisa, é só voltar.",
+      "E nada aqui é promessa: durante a semana, você pode mudar de ideia quando quiser."
     ], botao: "Enviar para o Allan" },
   { tipo: "final", titulo: "Boa garota...", linhas: [
       "Agora o Allan vai te recepcionar e cuidar bem de você...",
@@ -303,7 +320,7 @@ const TELAS = [
 const app = document.getElementById("app");
 const tela = document.getElementById("tela");
 const botaoVoltar = document.getElementById("voltar");
-const CHAVE = "quiz-rascunho-2";
+const CHAVE = "quiz-rascunho-3";
 const ehPergunta = t => ["uma", "varias", "texto"].includes(t.tipo);
 const TOTAL = TELAS.filter(ehPergunta).length;
 
