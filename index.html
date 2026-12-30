@@ -267,11 +267,10 @@ const TELAS = [
     ], botao: "Tenho 18 anos ou mais. Começar" },
 
   { tipo: "texto", pergunta: "Vamos com calma. O que você mais gosta de comer?", dica: "Aquele prato que você nunca recusa." },
-  { tipo: "uma", pergunta: "Comida japonesa ou lanche?", opcoes: ["Japonesa, sempre", "Um lanche bem caprichado", "Os dois, não me faça escolher", "Nenhum dos dois"] },
-  { tipo: "uma", pergunta: "Você gosta de sair?", opcoes: ["Adoro, já estou pronta", "Depende da companhia", "Prefiro ficar em casa", "Saio, mas quero voltar cedo"] },
+  { tipo: "uma", pergunta: "Você gosta de sair?", opcoes: ["Adoro, já estou pronta", "Prefiro ficar em casa", "Saio, mas quero voltar cedo"] },
   { tipo: "uma", pergunta: "Barzinho ou restaurante?", opcoes: ["Barzinho", "Restaurante", "Começa em um e termina no outro", "Delivery e sofá"] },
   { tipo: "uma", pergunta: "Na hora de transar, luz apagada ou acesa?", opcoes: ["Apagada", "Acesa, quero ver tudo", "Meia-luz", "Tanto faz, eu nem reparo"] },
-  { tipo: "texto", pergunta: "Qual é o seu lugar favorito para comer?", dica: "Pode ser restaurante, bairro ou a casa da sua avó." },
+  { tipo: "texto", pergunta: "Qual é o seu lugar favorito para comer?", dica: "Pode ser restaurante ou bairro." },
   { tipo: "varias", pergunta: "O que você gosta de assistir?", opcoes: ["Romance", "Terror", "Comédia", "Suspense", "Ação", "Documentário", "Reality show", "Anime"] },
   { tipo: "texto", pergunta: "Qual é o seu filme favorito?" },
   { tipo: "texto", pergunta: "E a sua série favorita?", dica: "Vale aquela que você já viu cinco vezes." },
@@ -295,16 +294,16 @@ const TELAS = [
   { tipo: "envio", titulo: "Chegou a hora.", linhas: [
       "Ao enviar, suas respostas vão direto para o Allan. Se quiser mudar alguma coisa, é só voltar."
     ], botao: "Enviar para o Allan" },
-  { tipo: "final", titulo: "Boa garota.", linhas: [
-      "O Allan vai te receber da melhor maneira...",
-      "Mas lembre-se de se comportar."
+  { tipo: "final", titulo: "Boa garota...", linhas: [
+      "Agora o Allan vai te recepcionar e cuidar bem de você...",
+      "Mas tem que ser obediente!"
     ] }
 ];
 
 const app = document.getElementById("app");
 const tela = document.getElementById("tela");
 const botaoVoltar = document.getElementById("voltar");
-const CHAVE = "quiz-rascunho";
+const CHAVE = "quiz-rascunho-2";
 const ehPergunta = t => ["uma", "varias", "texto"].includes(t.tipo);
 const TOTAL = TELAS.filter(ehPergunta).length;
 
