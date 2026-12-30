@@ -254,63 +254,62 @@ const ENVIO_URL = "https://script.google.com/macros/s/AKfycby9wbA9s6j_Jc-gi2vKbO
   "extra" adiciona um campo opcional para digitar
 */
 const TELAS = [
-  { tipo: "drama", titulo: "Oi, Emily.", linhas: [
-      "Falta pouco para você e o Allan se verem pela primeira vez. E já vai ser uma semana inteira.",
-      "Responda com calma. Ele vai preparar tudo a partir do que você contar aqui."
-    ], botao: "Continuar" },
-  { tipo: "drama", titulo: "Ele vai ler tudo.", linhas: [
-      "Cada resposta. Cada detalhe. Tudo para te receber do jeito que você gosta."
-    ], botao: "Eu aguento" },
-  { tipo: "drama", aviso: true, titulo: "Só entra quem quer.", linhas: [
-      "Tem perguntas íntimas aqui, então é só para maiores de 18 anos.",
-      "Suas respostas vão para uma planilha do Allan. Você pode pular qualquer pergunta, e nada é enviado antes do botão final."
-    ], botao: "Tenho 18 anos ou mais. Começar" },
+  { tipo: "drama", titulo: "Oii, Emily.", linhas: [
+      "Falei que ia fazer um site e vc achou que eu tava brincando kkk",
+      "A gente vai se ver pela primeira vez, e logo uma semana inteira. Me conta tudo, que eu quero te receber do melhor jeito, amor."
+    ], botao: "Bora" },
+  { tipo: "drama", titulo: "Vou ler tudinho.", linhas: [
+      "Com calma e prestando atenção em cada detalhe. Vc sabe que eu adoro saber de tudo que vc gosta.",
+      "Se não quiser responder alguma, é só pular."
+    ], botao: "Tá bom, safado" },
 
-  { tipo: "uma", pergunta: "Como você quer ser recebida quando chegar?", opcoes: ["Com um abraço bem demorado", "Com um beijo, sem pensar muito", "Com calma, vou estar com vergonha", "Com comida, vou chegar com fome"] },
-  { tipo: "varias", pergunta: "O que você sente quando pensa nesse primeiro encontro?", opcoes: ["Frio na barriga", "Ansiedade boa", "Curiosidade", "Vergonha", "Muita vontade", "Um pouco de medo"], extra: "Mais alguma coisa?" },
-  { tipo: "uma", pergunta: "O que combina com a primeira noite?", opcoes: ["Sair para jantar", "Pedir comida e ficar em casa", "Um filme e muita conversa", "Deixar acontecer"] },
-  { tipo: "texto", pergunta: "Vamos com calma. O que você mais gosta de comer?", dica: "Aquele prato que você nunca recusa." },
-  { tipo: "texto", pergunta: "Tem alguma alergia ou algo que você não come?", dica: "Para ele não errar logo no primeiro jantar." },
-  { tipo: "uma", pergunta: "Você gosta de sair?", opcoes: ["Adoro, já estou pronta", "Prefiro ficar em casa", "Saio, mas quero voltar cedo"] },
+  { tipo: "uma", pergunta: "Quando vc chegar, como quer que eu te receba?", opcoes: ["Com um abraço bem demorado", "Com um beijo, sem pensar muito", "Com calma, vou tá com vergonha", "Com comida, vou chegar morrendo de fome"] },
+  { tipo: "varias", pergunta: "O que vc sente quando pensa na gente se vendo?", opcoes: ["Frio na barriga", "Ansiedade boa", "Curiosidade", "Vergonha KKKKK", "Tô doidinha pra ir", "Um pouco de medo"], extra: "Mais alguma coisa, bb?" },
+  { tipo: "uma", pergunta: "E a nossa primeira noite?", opcoes: ["Sair pra comer e beber", "Pedir comida e ficar em casa", "Um filminho e muito papo", "Deixa rolar"] },
+  { tipo: "texto", pergunta: "O que vc mais ama comer, amor?", dica: "Eu gosto de cozinhar, então capricha na lista." },
+  { tipo: "texto", pergunta: "Tem alergia ou alguma coisa que vc não come?", dica: "Pra eu não cagar tudo logo no primeiro jantar kkk" },
+  { tipo: "uma", pergunta: "Vc curte sair?", opcoes: ["Adoro, já tô pronta", "Prefiro ficar em casa", "Saio, mas quero voltar cedo"] },
   { tipo: "uma", pergunta: "Barzinho ou restaurante?", opcoes: ["Barzinho", "Restaurante", "Começa em um e termina no outro", "Delivery e sofá"] },
-  { tipo: "uma", pergunta: "Na hora de transar, luz apagada ou acesa?", opcoes: ["Apagada", "Acesa, quero ver tudo", "Meia-luz", "Tanto faz, eu nem reparo"] },
-  { tipo: "texto", pergunta: "Qual é o seu lugar favorito para comer?", dica: "Pode ser restaurante ou bairro." },
-  { tipo: "varias", pergunta: "O que você gosta de assistir?", opcoes: ["Romance", "Terror", "Comédia", "Suspense", "Ação", "Documentário", "Reality show", "Anime"] },
-  { tipo: "texto", pergunta: "Qual é o seu filme favorito?" },
-  { tipo: "texto", pergunta: "E a sua série favorita?", dica: "Vale aquela que você já viu cinco vezes." },
-  { tipo: "uma", pergunta: "Você gosta de transar com música?", opcoes: ["Sim, muda tudo", "Só se for a música certa", "Prefiro ouvir a respiração", "Nunca tentei, mas quero"] },
-  { tipo: "varias", pergunta: "Que tipo de música você gosta?", opcoes: ["Funk", "Sertanejo", "Pagode", "Rap e trap", "R&B", "Rock", "Pop", "MPB", "Eletrônica"], extra: "Outro estilo?" },
-  { tipo: "texto", pergunta: "Qual é a sua música favorita?", dica: "Nome e artista. Ela pode tocar na hora certa." },
+  { tipo: "uma", pergunta: "Na hora de foder, luz apagada ou acesa?", opcoes: ["Apagada", "Acesa, quero ver tudo", "Meia-luz", "Tanto faz, eu nem reparo"] },
+  { tipo: "texto", pergunta: "Qual é o seu lugar favorito pra comer?", dica: "Pode ser restaurante ou bairro." },
+  { tipo: "varias", pergunta: "O que vc gosta de assistir?", opcoes: ["Romance", "Terror", "Comédia", "Suspense", "Ação", "Documentário", "Reality show", "Anime"] },
+  { tipo: "texto", pergunta: "Qual é o seu filme favorito?", dica: "Já vou deixar separado pra gente ver juntinho." },
+  { tipo: "texto", pergunta: "E a série favorita?", dica: "Vale aquela que vc já viu umas cinco vezes." },
+  { tipo: "uma", pergunta: "Vc curte foder com música?", opcoes: ["Sim, muda tudo", "Só se for a música certa", "Prefiro ouvir vc gemendo", "Nunca tentei, mas quero"] },
+  { tipo: "varias", pergunta: "Que tipo de música vc curte?", dica: "Eu sei que vc é eclética, então marca tudo.", opcoes: ["Funk", "Sertanejo", "Pagode", "Rap e trap", "R&B", "Rock", "Emo", "Pop", "MPB", "Eletrônica"], extra: "Outro estilo?" },
+  { tipo: "texto", pergunta: "E a sua música favorita?", dica: "Nome e artista. Vou botar pra tocar na hora certa." },
 
-  { tipo: "drama", titulo: "Agora, a semana.", linhas: [
-      "Sete dias, vocês dois e nenhuma pressa. Como você imagina?"
+  { tipo: "drama", titulo: "Agora, a nossa semana.", linhas: [
+      "Só eu e vc, sem pressa nenhuma. Me conta como vc imagina, bb."
     ], botao: "Vou contar" },
 
-  { tipo: "varias", pergunta: "O que não pode faltar nessa semana?", opcoes: ["Um jantar especial", "Passeio de dia", "Cozinhar juntos", "Noite de filme", "Sair para dançar", "Um dia inteiro na cama", "Tempo para não fazer nada"], extra: "Outra ideia?" },
-  { tipo: "texto", pergunta: "Tem algum lugar que você quer conhecer com ele?", dica: "Vale praia, mirante, padaria ou só uma volta de carro." },
-  { tipo: "uma", pergunta: "Como você acorda?", opcoes: ["De bom humor", "Só funciono depois do café", "Devagar e grudada", "Melhor não falar comigo"] },
-  { tipo: "uma", pergunta: "E na hora de dormir?", opcoes: ["Agarradinha a noite toda", "Carinho e depois cada um no seu lado", "Preciso do meu espaço", "Vamos descobrir"] },
-  { tipo: "texto", pergunta: "O que faz você se sentir em casa?", dica: "Um café, um travesseiro a mais, um tempinho só seu." },
+  { tipo: "varias", pergunta: "O que não pode faltar nessa semana?", opcoes: ["Um jantar especial", "Passear de dia", "Cozinhar juntinhos", "Noite de filme", "Sair pra beber", "Jogar alguma coisa", "Um dia inteiro na cama", "Ficar de boa sem fazer nada"], extra: "Outra ideia?" },
+  { tipo: "texto", pergunta: "Tem algum lugar que vc quer conhecer comigo?", dica: "Vale mirante, padaria ou só uma volta de carro." },
+  { tipo: "uma", pergunta: "Como vc acorda?", opcoes: ["De bom humor", "Só funciono depois do café", "Devagar e grudadinha", "Nem fala comigo KKKKK"] },
+  { tipo: "uma", pergunta: "E na hora de dormir?", opcoes: ["Agarradinha a noite toda", "Carinho e depois cada um no seu lado", "Preciso do meu espaço", "A gente descobre"] },
+  { tipo: "texto", pergunta: "O que faz vc se sentir em casa?", dica: "Um café, um travesseiro a mais, um tempinho só seu. Gosto de cuidar, então me fala." },
 
-  { tipo: "drama", titulo: "Até aqui foi fácil.", linhas: [
-      "Agora ele quer saber o que você não conta no primeiro encontro."
-    ], botao: "Pode perguntar" },
+  { tipo: "drama", titulo: "Até aqui foi de boa.", linhas: [
+      "Agora eu quero saber o que te deixa doidinha. Pode se abrir comigo, sem vergonha."
+    ], botao: "Pode perguntar, putinho" },
 
-  { tipo: "uma", pergunta: "Qual é o seu tempo para a intimidade?", opcoes: ["Quero sentir o clima primeiro", "Preciso criar confiança antes", "Se rolar química, já na primeira noite", "Só vou saber na hora"] },
-  { tipo: "varias", pergunta: "Onde um beijo te desmonta?", opcoes: ["Na boca", "No pescoço", "Na nuca", "Nas costas", "Na barriga", "Nas coxas"], extra: "Outro lugar?" },
-  { tipo: "uma", pergunta: "E transar no escuro total, só no toque?", opcoes: ["Adoro", "Me deixa curiosa", "Só com quem eu confio", "Não é para mim"] },
-  { tipo: "uma", pergunta: "Qual é o seu ritmo?", opcoes: ["Devagar e com carinho", "Intenso desde o começo", "Começa lento e perde o controle", "Depende do dia"] },
-  { tipo: "uma", pergunta: "Quem manda?", opcoes: ["Eu mando", "Eu obedeço", "A gente reveza", "Quero descobrir com você"] },
-  { tipo: "varias", pergunta: "Qual posição você mais gosta?", opcoes: ["Eu por cima", "Papai e mamãe", "De quatro", "De ladinho", "Em pé", "Me surpreenda"], extra: "Quer dar detalhes?" },
-  { tipo: "texto", pergunta: "O que te deixa com vontade na hora?", dica: "Um gesto, uma palavra, um cheiro." },
-  { tipo: "texto", pergunta: "Qual vontade você ainda não realizou?", dica: "Pode falar. Você já chegou até aqui." },
-  { tipo: "texto", pergunta: "E o que não rola de jeito nenhum?", dica: "Essa é a resposta mais importante de todas." },
-  { tipo: "texto", pergunta: "Quando a semana acabar, o que você quer levar dela?", dica: "Uma lembrança, uma sensação, uma vontade de voltar." },
+  { tipo: "uma", pergunta: "Qual é o seu tempo pra gente transar?", opcoes: ["Quero beber e sentir o clima antes", "Quero confiar mais em vc primeiro", "Se bater a química, já na primeira noite", "Só vou saber na hora"] },
+  { tipo: "varias", pergunta: "Onde um beijo meu te desmonta?", opcoes: ["Na boca", "No pescoço", "Na nuca", "Nas costas", "Na barriga", "Nas coxas"], extra: "Outro lugar, safada?" },
+  { tipo: "uma", pergunta: "E foder no escuro total, só no toque?", opcoes: ["Adoro", "Fiquei curiosa", "Só com quem eu confio", "Não é pra mim"] },
+  { tipo: "uma", pergunta: "Qual é o seu ritmo?", opcoes: ["Devagar e com carinho", "Forte desde o começo", "Começa devagar e perde o controle", "Depende do dia"] },
+  { tipo: "uma", pergunta: "Quem manda?", opcoes: ["Eu mando", "Eu obedeço", "A gente reveza", "Quero descobrir com vc"] },
+  { tipo: "varias", pergunta: "Qual posição vc mais gosta?", opcoes: ["Eu por cima", "Papai e mamãe", "De quatro", "De ladinho", "Em pé", "Me surpreende"], extra: "Quer dar detalhes? Eu amo detalhes" },
+  { tipo: "texto", pergunta: "O que te deixa com tesão na hora?", dica: "Um gesto, uma palavra, um gemido, um cheiro." },
+  { tipo: "texto", pergunta: "Qual vontade vc ainda não realizou?", dica: "Pode falar, amor. Vc já chegou até aqui." },
+  { tipo: "texto", pergunta: "E o que não rola de jeito nenhum?", dica: "Essa é a resposta que mais importa. Quero vc confortável do começo ao fim." },
+  { tipo: "texto", pergunta: "Qual vai ser a nossa palavra secreta?", dica: "Falou ela, eu paro tudo na hora, sem perguntar nada." },
+  { tipo: "uma", pergunta: "E a proteção, como vc quer fazer?", opcoes: ["Camisinha sempre", "Exames em dia e a gente decide junto", "Quero conversar com vc antes"] },
+  { tipo: "texto", pergunta: "Quando a semana acabar, o que vc quer levar dela?", dica: "Uma lembrança, uma sensação, uma vontade de voltar." },
 
-  { tipo: "envio", titulo: "Chegou a hora.", linhas: [
-      "Ao enviar, suas respostas vão direto para o Allan. Se quiser mudar alguma coisa, é só voltar.",
-      "E nada aqui é promessa: durante a semana, você pode mudar de ideia quando quiser."
-    ], botao: "Enviar para o Allan" },
+  { tipo: "envio", titulo: "Chegou a hora, amor.", linhas: [
+      "Quando vc enviar, cai tudo direto pra mim. Se quiser mudar alguma coisa, é só voltar.",
+      "E nada aqui é promessa: na hora vc pode mudar de ideia sobre qualquer coisa."
+    ], botao: "Enviar pro Allan" },
   { tipo: "final", titulo: "Boa garota...", linhas: [
       "Agora o Allan vai te recepcionar e cuidar bem de você...",
       "Mas tem que ser obediente!"
@@ -320,7 +319,7 @@ const TELAS = [
 const app = document.getElementById("app");
 const tela = document.getElementById("tela");
 const botaoVoltar = document.getElementById("voltar");
-const CHAVE = "quiz-rascunho-3";
+const CHAVE = "quiz-rascunho-4";
 const ehPergunta = t => ["uma", "varias", "texto"].includes(t.tipo);
 const TOTAL = TELAS.filter(ehPergunta).length;
 
@@ -414,7 +413,7 @@ function mostrarPergunta(t) {
   };
 
   tela.append(criar("h1", "", t.pergunta));
-  const dica = t.dica || (t.tipo === "varias" ? "Pode escolher mais de uma." : "");
+  const dica = t.dica || (t.tipo === "varias" ? "Pode marcar mais de uma." : "");
   if (dica) tela.append(criar("p", "dica", dica));
 
   if (t.opcoes) {
@@ -441,7 +440,7 @@ function mostrarPergunta(t) {
 
   if (t.tipo === "texto" || t.extra) {
     const campo = criar("textarea", "campo" + (t.extra ? " menor" : ""));
-    campo.placeholder = t.extra || "Escreva aqui";
+    campo.placeholder = t.extra || "Escreve aqui";
     campo.setAttribute("aria-label", t.extra || t.pergunta);
     campo.maxLength = 1500;
     campo.value = r.texto;
@@ -455,7 +454,7 @@ function mostrarPergunta(t) {
     continuar.addEventListener("click", () => { if (!travado) ir(indice + 1); });
     rodape.append(continuar);
   }
-  const pular = criar("button", "pular", "Pular esta");
+  const pular = criar("button", "pular", "Pular essa");
   pular.addEventListener("click", () => {
     if (travado) return;
     delete estado.respostas[indice];
