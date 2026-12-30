@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Para Emily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600&family=Grenze:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: rgb(0, 0, 0);
+    --petala: #ffdce6;
+    --petala-suave: #e3aebf;
+    --rosa: #ff5c8f;
+    --tinta: #21040f;
+    --cromo: linear-gradient(170deg, #ffffff 0%, #b9bdd0 34%, #fff3f7 52%, #a59db8 74%, #ffd3e0 100%);
+    --vazio: 100%;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--fundo);
+    color: var(--petala);
+    font-family: "Grenze", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    transition: background-color 900ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 30rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: calc(1rem + env(safe-area-inset-top)) 1.375rem calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .voltar {
+    position: absolute;
+    top: calc(1rem + env(safe-area-inset-top));
+    left: 0.75rem;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 0.65rem;
+    border: 0;
+    background: none;
+    color: var(--petala-suave);
+    font: inherit;
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  .voltar[hidden] { display: none; }
+
+  /* O símbolo tribal se enche de cromo conforme ela responde */
+  .sigilo {
+    position: relative;
+    align-self: center;
+    width: 5.5rem;
+    aspect-ratio: 210 / 205;
+    flex: none;
+    transition: width 700ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .dramatica .sigilo { width: min(76vw, 40vh); margin-top: 1.5rem; }
+
+  .sigilo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+  .contorno { fill: rgba(255, 92, 143, .09); stroke: var(--rosa); stroke-width: 1.1; }
+
+  .cheio {
+    clip-path: inset(var(--vazio) -10% -10% -10%);
+    transition: clip-path 900ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .final .sigilo { animation: pulso 2.4s ease-in-out infinite; }
+
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 1.75rem;
+  }
+
+  .dramatica main { justify-content: flex-end; }
+
+  h1 {
+    font-family: "Grenze Gotisch", "Grenze", Georgia, serif;
+    font-weight: 600;
+    font-size: 2.125rem;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  h1:focus { outline: none; }
+
+  .dramatica h1 { font-size: clamp(3.25rem, 17vw, 5rem); line-height: .92; }
+
+  .dramatica.aviso h1 { font-size: clamp(2.5rem, 12vw, 3.5rem); }
+
+  .texto { margin-top: 1rem; font-size: 1.375rem; line-height: 1.32; }
+
+  .surge { animation: surge 1000ms ease-out both; }
+
+  .dica { margin-top: .5rem; color: var(--petala-suave); font-size: 1.125rem; }
+
+  .opcoes { display: grid; gap: .625rem; margin-top: 1.5rem; }
+
+  .opcao, .acao {
+    width: 100%;
+    min-height: 3.5rem;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .opcao {
+    padding: .7rem 2.25rem .7rem 1.125rem;
+    background: rgba(255, 220, 230, .13);
+    color: var(--petala);
+    text-align: left;
+    clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%);
+  }
+
+  .opcao[aria-pressed="true"] { background: var(--cromo); color: var(--tinta); font-weight: 600; }
+
+  .campo {
+    display: block;
+    width: 100%;
+    min-height: 7rem;
+    margin-top: 1.5rem;
+    padding: .9rem 1rem;
+    border: 0;
+    border-left: 4px solid var(--rosa);
+    border-radius: 0;
+    background: rgba(0, 0, 0, .4);
+    color: #fff;
+    font: inherit;
+    resize: vertical;
+  }
+
+  .campo.menor { min-height: 4.5rem; margin-top: .875rem; }
+
+  .campo::placeholder { color: var(--petala-suave); opacity: 1; }
+
+  .rodape { margin-top: auto; padding-top: 1.75rem; }
+
+  .dramatica .rodape { margin-top: 0; }
+
+  .acao {
+    padding: .8rem 2rem;
+    background: var(--cromo);
+    color: var(--tinta);
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.15;
+    clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%, 1rem 50%);
+  }
+
+  .acao:disabled { opacity: .35; cursor: default; }
+
+  .pular {
+    display: block;
+    min-height: 48px;
+    margin: .5rem auto 0;
+    padding: 0 1rem;
+    border: 0;
+    background: none;
+    color: var(--petala-suave);
+    font: inherit;
+    font-size: 1.125rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+  }
+
+  .erro { margin-top: 1rem; padding-left: .9rem; border-left: 4px solid var(--rosa); color: #fff; }
+
+  .voltar:focus-visible, .pular:focus-visible, .campo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .opcao:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+  .opcao[aria-pressed="true"]:focus-visible, .acao:focus-visible { outline: 3px solid var(--tinta); outline-offset: -7px; }
+
+  @keyframes surge { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+  @keyframes pulso { 50% { transform: scale(1.045); filter: drop-shadow(0 0 22px rgba(255, 92, 143, .75)); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <button class="voltar" id="voltar" type="button" hidden>Voltar</button>
+
+  <div class="sigilo" aria-hidden="true">
+    <svg viewBox="-105 -105 210 205">
+      <defs>
+        <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="95">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".28" stop-color="#a7abc2"/>
+          <stop offset=".46" stop-color="#fff5f8"/>
+          <stop offset=".64" stop-color="#8a819f"/>
+          <stop offset=".82" stop-color="#ffd3e0"/>
+          <stop offset="1" stop-color="#ff5c8f"/>
+        </linearGradient>
+        <g id="metade">
+          <path d="M0 92C30 60 78 30 78-18C78-52 50-70 26-62C12-57 4-44 0-28C8-42 20-50 32-48C52-45 60-28 56-8C50 26 20 52 0 92Z"/>
+          <path d="M30-66C48-78 62-86 66-100C74-82 70-66 56-58C50-64 40-67 30-66Z"/>
+          <path d="M80-30C90-34 96-42 99-54C102-30 96-10 78 0C81-10 82-20 80-30Z"/>
+          <path d="M72 14C82 14 90 10 97 2C92 26 74 40 50 46C60 36 68 26 72 14Z"/>
+          <path d="M42 54C52 56 60 54 68 48C60 68 40 76 20 78C28 70 36 62 42 54Z"/>
+          <path d="M0 62C10 40 38 20 40-8C41-22 34-32 24-32C32-24 30-12 22 0C12 14 2 22 0 36Z"/>
+          <path d="M0-90C2-72 11-62 5-47C2-42 0-38 0-33Z"/>
+        </g>
+        <g id="simbolo">
+          <use href="#metade"/>
+          <use href="#metade" transform="scale(-1 1)"/>
+        </g>
+      </defs>
+      <use href="#simbolo" class="contorno"/>
+    </svg>
+    <svg viewBox="-105 -105 210 205" class="cheio">
+      <use href="#simbolo" fill="url(#metal)"/>
+    </svg>
+  </div>
+
+  <main id="tela"></main>
+</div>
+
+<script>
+// Troque o texto abaixo pela URL do Apps Script (termina em /exec)
+const ENVIO_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+
+/*
+  Tipos de tela:
+  drama  = tela de texto
+  uma    = escolhe uma opção e avança sozinho
+  varias = escolhe quantas quiser
+  texto  = ela digita
+  "extra" adiciona um campo opcional para digitar
+*/
+const TELAS = [
+  { tipo: "drama", titulo: "Oi, Emily.", linhas: [
+      "Este site foi feito para o seu irmãozinho te conhecer melhor.",
+      "Responda tudo com calma. Tudo terá consequências."
+    ], botao: "Continuar" },
+  { tipo: "drama", titulo: "Ele vai ler tudo.", linhas: [
+      "Cada resposta. Cada detalhe. Cada coisa que você quase não contou."
+    ], botao: "Eu aguento" },
+  { tipo: "drama", aviso: true, titulo: "Só entra quem quer.", linhas: [
+      "Tem perguntas íntimas aqui, então é só para maiores de 18 anos.",
+      "Suas respostas vão para uma planilha do Allan. Você pode pular qualquer pergunta, e nada é enviado antes do botão final."
+    ], botao: "Tenho 18 anos ou mais. Começar" },
+
+  { tipo: "texto", pergunta: "Vamos com calma. O que você mais gosta de comer?", dica: "Aquele prato que você nunca recusa." },
+  { tipo: "uma", pergunta: "Comida japonesa ou lanche?", opcoes: ["Japonesa, sempre", "Um lanche bem caprichado", "Os dois, não me faça escolher", "Nenhum dos dois"] },
+  { tipo: "uma", pergunta: "Você gosta de sair?", opcoes: ["Adoro, já estou pronta", "Depende da companhia", "Prefiro ficar em casa", "Saio, mas quero voltar cedo"] },
+  { tipo: "uma", pergunta: "Barzinho ou restaurante?", opcoes: ["Barzinho", "Restaurante", "Começa em um e termina no outro", "Delivery e sofá"] },
+  { tipo: "uma", pergunta: "Na hora de transar, luz apagada ou acesa?", opcoes: ["Apagada", "Acesa, quero ver tudo", "Meia-luz", "Tanto faz, eu nem reparo"] },
+  { tipo: "texto", pergunta: "Qual é o seu lugar favorito para comer?", dica: "Pode ser restaurante, bairro ou a casa da sua avó." },
+  { tipo: "varias", pergunta: "O que você gosta de assistir?", opcoes: ["Romance", "Terror", "Comédia", "Suspense", "Ação", "Documentário", "Reality show", "Anime"] },
+  { tipo: "texto", pergunta: "Qual é o seu filme favorito?" },
+  { tipo: "texto", pergunta: "E a sua série favorita?", dica: "Vale aquela que você já viu cinco vezes." },
+  { tipo: "uma", pergunta: "Você gosta de transar com música?", opcoes: ["Sim, muda tudo", "Só se for a música certa", "Prefiro ouvir a respiração", "Nunca tentei, mas quero"] },
+  { tipo: "varias", pergunta: "Que tipo de música você gosta?", opcoes: ["Funk", "Sertanejo", "Pagode", "Rap e trap", "R&B", "Rock", "Pop", "MPB", "Eletrônica"], extra: "Outro estilo?" },
+  { tipo: "texto", pergunta: "Qual é a sua música favorita?", dica: "Nome e artista. Ela pode tocar na hora certa." },
+
+  { tipo: "drama", titulo: "Até aqui foi fácil.", linhas: [
+      "Agora ele quer saber o que você não conta no primeiro encontro."
+    ], botao: "Pode perguntar" },
+
+  { tipo: "varias", pergunta: "Onde um beijo te desmonta?", opcoes: ["Na boca", "No pescoço", "Na nuca", "Nas costas", "Na barriga", "Nas coxas"], extra: "Outro lugar?" },
+  { tipo: "uma", pergunta: "E transar no escuro total, só no toque?", opcoes: ["Adoro", "Me deixa curiosa", "Só com quem eu confio", "Não é para mim"] },
+  { tipo: "uma", pergunta: "Qual é o seu ritmo?", opcoes: ["Devagar e com carinho", "Intenso desde o começo", "Começa lento e perde o controle", "Depende do dia"] },
+  { tipo: "uma", pergunta: "Quem manda?", opcoes: ["Eu mando", "Eu obedeço", "A gente reveza", "Quero descobrir com você"] },
+  { tipo: "varias", pergunta: "Qual posição você mais gosta?", opcoes: ["Eu por cima", "Papai e mamãe", "De quatro", "De ladinho", "Em pé", "Me surpreenda"], extra: "Quer dar detalhes?" },
+  { tipo: "texto", pergunta: "O que te deixa com vontade na hora?", dica: "Um gesto, uma palavra, um cheiro." },
+  { tipo: "texto", pergunta: "Qual vontade você ainda não realizou?", dica: "Pode falar. Você já chegou até aqui." },
+  { tipo: "texto", pergunta: "E o que não rola de jeito nenhum?", dica: "Essa é a resposta mais importante de todas." },
+
+  { tipo: "envio", titulo: "Chegou a hora.", linhas: [
+      "Ao enviar, suas respostas vão direto para o Allan. Se quiser mudar alguma coisa, é só voltar."
+    ], botao: "Enviar para o Allan" },
+  { tipo: "final", titulo: "Boa garota.", linhas: [
+      "O Allan vai te receber da melhor maneira...",
+      "Mas lembre-se de se comportar."
+    ] }
+];
+
+const app = document.getElementById("app");
+const tela = document.getElementById("tela");
+const botaoVoltar = document.getElementById("voltar");
+const CHAVE = "quiz-rascunho";
+const ehPergunta = t => ["uma", "varias", "texto"].includes(t.tipo);
+const TOTAL = TELAS.filter(ehPergunta).length;
+
+let estado = { id: novoId(), atual: 0, respostas: {} };
+let travado = false;
+
+function novoId() {
+  return "r-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
+
+// O rascunho some quando a aba é fechada ou quando o quiz é enviado
+function salvar() {
+  try { sessionStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {}
+}
+
+function recuperar() {
+  try {
+    const salvo = JSON.parse(sessionStorage.getItem(CHAVE));
+    if (salvo && salvo.id && salvo.respostas && salvo.atual >= 0 && salvo.atual < TELAS.length - 1) estado = salvo;
+  } catch (e) {}
+}
+
+function criar(tag, classe, texto) {
+  const el = document.createElement(tag);
+  if (classe) el.className = classe;
+  if (texto) el.textContent = texto;
+  if (tag === "button") el.type = "button";
+  return el;
+}
+
+function ir(indice) {
+  estado.atual = Math.max(0, Math.min(indice, TELAS.length - 1));
+  salvar();
+  mostrar();
+}
+
+function atualizarClima(t) {
+  const feitas = TELAS.slice(0, estado.atual).filter(ehPergunta).length;
+  const p = t.tipo === "final" ? 1 : feitas / TOTAL;
+  const cor = `rgb(${Math.round(96 * p)}, ${Math.round(8 * p)}, ${Math.round(42 * p)})`;
+  document.documentElement.style.setProperty("--fundo", cor);
+  document.documentElement.style.setProperty("--vazio", (100 - p * 100) + "%");
+  document.querySelector('meta[name="theme-color"]').content = cor;
+}
+
+function mostrar() {
+  const t = TELAS[estado.atual];
+  travado = false;
+  app.className = "app" + (ehPergunta(t) ? "" : " dramatica") + (t.aviso ? " aviso" : "") + (t.tipo === "final" ? " final" : "");
+  botaoVoltar.hidden = estado.atual === 0 || t.tipo === "final";
+  botaoVoltar.disabled = false;
+  atualizarClima(t);
+  tela.replaceChildren();
+
+  if (ehPergunta(t)) mostrarPergunta(t);
+  else mostrarDrama(t);
+
+  window.scrollTo(0, 0);
+  const titulo = tela.querySelector("h1");
+  titulo.tabIndex = -1;
+  titulo.focus({ preventScroll: true });
+}
+
+function mostrarDrama(t) {
+  const titulo = criar("h1", "surge", t.titulo);
+  tela.append(titulo);
+  t.linhas.forEach((linha, i) => {
+    const p = criar("p", "texto surge", linha);
+    p.style.animationDelay = (900 + i * 1100) + "ms";
+    tela.append(p);
+  });
+  if (!t.botao) return;
+
+  const rodape = criar("div", "rodape surge");
+  rodape.style.animationDelay = (900 + t.linhas.length * 1100) + "ms";
+  const botao = criar("button", "acao", t.botao);
+  botao.addEventListener("click", () => t.tipo === "envio" ? enviar(botao, rodape) : ir(estado.atual + 1));
+  rodape.append(botao);
+  tela.append(rodape);
+}
+
+function mostrarPergunta(t) {
+  const indice = estado.atual;
+  const r = estado.respostas[indice] || { escolhas: [], texto: "" };
+  const continuar = criar("button", "acao", "Continuar");
+  const temResposta = () => r.escolhas.length > 0 || r.texto.trim() !== "";
+  const guardar = () => {
+    estado.respostas[indice] = r;
+    continuar.disabled = !temResposta();
+    salvar();
+  };
+
+  tela.append(criar("h1", "", t.pergunta));
+  const dica = t.dica || (t.tipo === "varias" ? "Pode escolher mais de uma." : "");
+  if (dica) tela.append(criar("p", "dica", dica));
+
+  if (t.opcoes) {
+    const lista = criar("div", "opcoes");
+    t.opcoes.forEach(opcao => {
+      const b = criar("button", "opcao", opcao);
+      b.setAttribute("aria-pressed", String(r.escolhas.includes(opcao)));
+      b.addEventListener("click", () => {
+        if (travado) return;
+        if (t.tipo === "uma") {
+          r.escolhas = [opcao];
+          travado = true;
+          setTimeout(() => { if (estado.atual === indice) ir(indice + 1); }, 380);
+        } else {
+          r.escolhas = r.escolhas.includes(opcao) ? r.escolhas.filter(o => o !== opcao) : [...r.escolhas, opcao];
+        }
+        lista.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(r.escolhas.includes(x.textContent))));
+        guardar();
+      });
+      lista.append(b);
+    });
+    tela.append(lista);
+  }
+
+  if (t.tipo === "texto" || t.extra) {
+    const campo = criar("textarea", "campo" + (t.extra ? " menor" : ""));
+    campo.placeholder = t.extra || "Escreva aqui";
+    campo.setAttribute("aria-label", t.extra || t.pergunta);
+    campo.maxLength = 1500;
+    campo.value = r.texto;
+    campo.addEventListener("input", () => { r.texto = campo.value; guardar(); });
+    tela.append(campo);
+  }
+
+  const rodape = criar("div", "rodape");
+  if (t.tipo !== "uma" || temResposta()) {
+    continuar.disabled = !temResposta();
+    continuar.addEventListener("click", () => { if (!travado) ir(indice + 1); });
+    rodape.append(continuar);
+  }
+  const pular = criar("button", "pular", "Pular esta");
+  pular.addEventListener("click", () => {
+    if (travado) return;
+    delete estado.respostas[indice];
+    ir(indice + 1);
+  });
+  rodape.append(pular);
+  tela.append(rodape);
+}
+
+async function enviar(botao, rodape) {
+  if (travado) return;
+  const antigo = tela.querySelector(".erro");
+  if (antigo) antigo.remove();
+
+  const falhou = texto => {
+    const erro = criar("p", "erro", texto);
+    erro.setAttribute("role", "alert");
+    tela.insertBefore(erro, rodape);
+  };
+
+  if (!ENVIO_URL.startsWith("https://")) {
+    falhou("O envio ainda não foi configurado. Falta colar a URL do Apps Script no código.");
+    return;
+  }
+
+  travado = true;
+  botao.disabled = true;
+  botaoVoltar.disabled = true;
+  botao.textContent = "Enviando...";
+
+  const respostas = [];
+  TELAS.forEach((t, i) => {
+    if (!ehPergunta(t)) return;
+    const r = estado.respostas[i];
+    const texto = r ? [r.escolhas.join(", "), r.texto.trim()].filter(Boolean).join(" | ") : "";
+    respostas.push({ pergunta: t.pergunta, resposta: texto || "(pulou)" });
+  });
+
+  const controle = new AbortController();
+  const limite = setTimeout(() => controle.abort(), 30000);
+  try {
+    // Sem cabeçalho extra: o Apps Script não aceita a checagem prévia do navegador
+    const retorno = await fetch(ENVIO_URL, {
+      method: "POST",
+      body: JSON.stringify({ id: estado.id, respostas }),
+      signal: controle.signal
+    });
+    const dados = await retorno.json();
+    if (!dados.ok) throw new Error("Recusado");
+    ir(TELAS.length - 1);
+    try { sessionStorage.removeItem(CHAVE); } catch (e) {}
+  } catch (e) {
+    travado = false;
+    botao.disabled = false;
+    botaoVoltar.disabled = false;
+    botao.textContent = "Tentar enviar de novo";
+    falhou("Não foi possível confirmar o envio. Confira sua internet e tente de novo. Suas respostas continuam aqui.");
+  } finally {
+    clearTimeout(limite);
+  }
+}
+
+botaoVoltar.addEventListener("click", () => { if (!travado) ir(estado.atual - 1); });
+
+recuperar();
+mostrar();
+</script>
+</body>
+</html>
