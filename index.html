@@ -274,7 +274,6 @@ const TELAS = [
   { tipo: "varias", pergunta: "O que vc gosta no café da manhã?", dica: "Vou acordar antes pra fazer. Marca tudo que vc come.", opcoes: ["Café preto", "Café com leite", "Achocolatado", "Suco", "Pão na chapa", "Pão de queijo", "Ovo", "Tapioca", "Fruta", "Bolo", "Nada, acordo sem fome"], extra: "Tem algum porém? Me conta" },
   { tipo: "varias", pergunta: "Quais refeições vc faz no dia?", opcoes: ["Café da manhã", "Lanche da manhã", "Almoço", "Lanche da tarde", "Janta", "Lanchinho de madrugada"], extra: "Tem horário que vc costuma comer?" },
   { tipo: "varias", pergunta: "Vou cozinhar pra vc. O que pode ir no prato?", dica: "Pouco sal e pouco tempero, já anotei.", opcoes: ["Arroz", "Feijão", "Macarrão", "Batata frita", "Purê", "Frango", "Carne", "Ovo", "Queijo", "Salada"], extra: "Do jeito que vc come, com todos os poréns" },
-  { tipo: "texto", pergunta: "Me passa o passo a passo do seu macarrão perfeito?", dica: "Molho peneirado eu já sei. Falta o tipo de massa, o queijo e o resto." },
   { tipo: "uma", pergunta: "Bora de parmegiana num dia da semana?", opcoes: ["Sim, e tem que ser a do Giraffas", "Quero ver vc tentar fazer em casa", "As duas, e eu dou nota"] },
   { tipo: "uma", pergunta: "No restaurante, quer que eu peça por vc?", dica: "Sem tal ingrediente, molho à parte, o que for. Eu não tenho vergonha nenhuma.", opcoes: ["Quero, por favor KKKKK", "Só se eu travar", "Eu peço, mas fica do meu lado", "Prefiro comer em casa"] },
   { tipo: "varias", pergunta: "E de docinho?", opcoes: ["Chocolate", "Brigadeiro", "Sorvete", "Açaí", "Bolo", "Bala e chiclete", "Prefiro salgado"], extra: "Tem um favorito?" },
@@ -287,7 +286,6 @@ const TELAS = [
   { tipo: "varias", pergunta: "Como é o seu barzinho perfeito?", dica: "E prometo que a gente volta cedo.", opcoes: ["Mesa na calçada", "Música ao vivo", "Sinuca", "Karaokê", "Petisco e muito papo", "Um cantinho só nosso"], extra: "Mais alguma coisa?" },
   { tipo: "varias", pergunta: "Que jogo vc quer jogar comigo?", opcoes: ["Baralho", "Videogame", "Jogo de tabuleiro", "Sinuca", "Verdade ou desafio", "Jogo de beber"], extra: "E o que o vencedor ganha?" },
   { tipo: "uma", pergunta: "Viagem ao Centro da Terra: qual versão?", dica: "Já separei pra nossa noite de filme.", opcoes: ["A clássica, de 1959", "A de 2008, com o Brendan Fraser", "As duas, uma atrás da outra"] },
-  { tipo: "uma", pergunta: "E vendo terror, como vc fica?", opcoes: ["Grudada em vc", "Tranquila, eu adoro", "Olhando entre os dedos", "Rindo de tudo KKKKK"] },
   { tipo: "varias", pergunta: "Se bater vergonha quando a gente se ver, o que ajuda?", dica: "Pode ter vergonha, medo e frio na barriga. Eu cuido.", opcoes: ["Um abraço em silêncio", "Vc puxar assunto", "Uma piada bem idiota", "Uma bebida", "Me dar um tempinho", "Pegar na minha mão"], extra: "Outra coisa?" },
   { tipo: "varias", pergunta: "Qual carinho vc mais gosta?", opcoes: ["Cafuné", "Massagem", "Andar de mão dada", "Beijo na testa", "Abraço por trás", "Conversar deitadinhos"], extra: "Outro?" },
 
@@ -304,8 +302,6 @@ const TELAS = [
   { tipo: "varias", pergunta: "O que vc quer ouvir de mim na hora?", dica: "Vc disse que o jeito de falar te pega.", opcoes: ["Elogio", "Safadeza", "Ordem", "Meu nome", "Vc gemendo", "Tudo baixinho no ouvido"], extra: "Tem palavra que vc ama ou que corta o clima?" },
   { tipo: "varias", pergunta: "O que vc quer experimentar comigo?", opcoes: ["Venda nos olhos", "Mãos amarradas", "Brinquedo", "Gelo", "Na frente do espelho", "Banho juntos", "Lingerie", "Nada disso por enquanto"], extra: "Outra coisa?" },
   { tipo: "texto", pergunta: "Quando for a sua vez de mandar, o que vc faz comigo?", dica: "Vc disse que a gente reveza. Tô pronto pra obedecer." },
-  { tipo: "texto", pergunta: "E aquela vontade que vc me contou, como vc imagina?", dica: "Me fala a cena, o que vc quer sentir e até onde pode ir." },
-  { tipo: "varias", pergunta: "Pra uma fantasia dessas rolar, o que a gente combina antes?", dica: "Sem combinar direitinho, eu não faço.", opcoes: ["Conversar sobre tudo antes", "Começar bem de leve", "Palavra secreta valendo sempre", "Um gesto pra parar, se eu não puder falar", "Vc me perguntar no meio se tá bom", "Quero te conhecer melhor primeiro", "Por enquanto, só na imaginação"], extra: "Algum limite que eu preciso saber?" },
   { tipo: "varias", pergunta: "E depois, como vc quer ser cuidada?", opcoes: ["Ficar abraçadinha", "Cafuné", "Banho juntos", "Água e comidinha", "Conversar", "Dormir na hora", "Um tempinho quieta"], extra: "Mais alguma coisa, amor?" },
   { tipo: "texto", pergunta: "O que eu esqueci de perguntar?", dica: "Espaço livre. Pode ser fofo, pode ser safado, pode ser uma pergunta pra mim." },
 
@@ -322,7 +318,7 @@ const TELAS = [
 const app = document.getElementById("app");
 const tela = document.getElementById("tela");
 const botaoVoltar = document.getElementById("voltar");
-const CHAVE = "quiz-rascunho-5";
+const CHAVE = "quiz-rascunho-6";
 const ehPergunta = t => ["uma", "varias", "texto"].includes(t.tipo);
 const TOTAL = TELAS.filter(ehPergunta).length;
 
